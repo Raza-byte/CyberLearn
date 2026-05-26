@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Threat Visualizer | CyberLearn</title>
+  <meta name="description" content="Interactive visualizations of cyber threats in real-time."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;700;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/global.css"/>
+  <link rel="stylesheet" href="css/visualize.css"/>
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <span class="logo-icon">⬡</span>
+        <span class="logo-text">Cyber<span class="accent">Learn</span></span>
+      </a>
+      <div class="nav-links" id="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="domains.html" class="nav-link">Domains</a>
+        <a href="attacks.html" class="nav-link">Attacks</a>
+        <a href="visualize.html" class="nav-link active">Visualize</a>
+        <button id="theme-toggle" class="btn btn-sm btn-ghost" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;">☀️ Light Mode</button>
+      </div>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="viz-hero">
+    <h1>Threat <span class="gradient-text">Visualizer</span></h1>
+    <p style="color:var(--text-secondary); margin-top:1rem; font-size:1.1rem;">Experience cyber attacks unfolding in real-time through interactive simulations.</p>
+  </div>
+
+  <main class="section" style="padding-top: 0;">
+    
+    <div class="viz-tabs" id="viz-tabs">
+      <button class="viz-tab active" data-viz="botnet">Botnet Activity</button>
+      <button class="viz-tab" data-viz="ransomware">Ransomware Propagation</button>
+      <button class="viz-tab" data-viz="firewall">Firewall Defense</button>
+    </div>
+
+    <div class="viz-main">
+      <!-- Canvas Area -->
+      <div class="viz-canvas-container">
+        <div class="viz-canvas-header">
+          <div class="viz-canvas-title" id="viz-title">Global Botnet Simulation</div>
+          <div class="viz-controls">
+            <button class="viz-ctrl-btn" id="btn-pause">PAUSE</button>
+            <button class="viz-ctrl-btn active" id="btn-play">PLAY</button>
+            <button class="viz-ctrl-btn" id="btn-reset">RESET</button>
+          </div>
+        </div>
+        
+        <canvas id="viz-canvas" width="800" height="500"></canvas>
+        
+        <div class="viz-legend" id="viz-legend">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Sidebar -->
+      <aside class="viz-sidebar">
+        <div class="viz-info-panel">
+          <h3 id="panel-title">Botnet Mechanics</h3>
+          <p id="panel-desc">Watch as a Command and Control (C2) server infects vulnerable devices globally, turning them into zombies that execute a coordinated DDoS attack against a target server.</p>
+          
+          <div class="viz-stats-grid">
+            <div class="viz-stat">
+              <span class="viz-stat-value" id="stat-1-val">0</span>
+              <span class="viz-stat-label" id="stat-1-lbl">INFECTED NODES</span>
+            </div>
+            <div class="viz-stat">
+              <span class="viz-stat-value" id="stat-2-val">0</span>
+              <span class="viz-stat-label" id="stat-2-lbl">TRAFFIC (Gbps)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="viz-event-log">
+          <div class="event-log-header">
+            <div class="event-log-dot"></div>
+            SYSTEM LOGS
+          </div>
+          <ul class="event-log-list" id="event-log">
+            <!-- Logs injected here -->
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer" id="footer" style="margin-top: 4rem;">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo">
+          <span class="logo-icon">⬡</span>
+          <span class="logo-text">Cyber<span class="accent">Learn</span></span>
+        </a>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <a href="domains.html">Domains</a>
+          <a href="attacks.html">Attacks</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/theme.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="js/visualize.js"></script>
+</body>
+</html>
